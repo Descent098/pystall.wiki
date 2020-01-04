@@ -7,13 +7,13 @@ Then in the root directory (the one with setup.py) run ```pip install .``` or ``
 ### Basic Usage
 
 ```python
-from pystall.core import EXEAssets, Resource
+from pystall.core import EXEResource, MSIResource, StaticResource, build
 
-python_installer = Resource("python-install", "https://www.python.org/ftp/python/3.8.1/python-3.8.1.exe", None)
+python = EXEResource("python-installer", "https://www.python.org/ftp/python/3.8.1/python-3.8.1.exe")
 
-rustup = Resource("rustup", "https://win.rustup.rs/", None)
+go = MSIResource("Golang", "https://dl.google.com/go/go1.13.5.windows-amd64.msi")
 
-languages = EXEAssets("Languages", python_installer, rustup)
- 
-python_install.get() # Download and run the .exe's
+logo = StaticResource("Wallpaper", ".png", "https://canadiancoding.ca/static/img/post-banners/python-post-banner.9bf19b390832.png")
+
+build(python, go, logo)
 ```
