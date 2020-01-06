@@ -5,8 +5,8 @@ First let's take a look at the base class:
 
 
 The convention for sub-classes is to use the capitalized extension + Resource for the name (i.e. for ".exe" use EXEResource etc.), also classes are documented using a modified [numpy style docstring](https://numpydoc.readthedocs.io/en/latest/format.html#class-docstring). There are a few things that you should do minimally to create the subclass:
-1. Create a __init__ method. You can add any valuable extra attributes here such as whether the file should be removed after installation with a remove flag etc.
-2. Override the install method.
+1. Create a \_\_init\_\_() method. You can add any valuable extra attributes here such as whether the file should be removed after installation with a remove flag etc.
+2. Override the install() method; this is where you will put any logic that needs to run to install/modify the downloaded resources.
 
 
 
