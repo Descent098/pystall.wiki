@@ -2,7 +2,90 @@
 
 First let's take a look at the base class:
 
+```python
+class Resource(ABC):
+    """Base class to be inherited from and extended to suit specific resource.
+    Attributes
+    ----------
+    label : (str)
+        Human readable name for resource and used with extension in files name.
+    extensions : (str)
+        The extension of the filetype being downloaded
+    
+    location : (str)
+        The path or URL to the resource that needs to be downloaded & installed
+    
+    arguments : (list|bool)
+        Specify any arguments to be passed on installation, False indicates no arguments.
+    
+    downloaded : (bool)
+        Used to delineate if Resource is downloaded, if using local file set to True, else leave as False.
+    Methods
+    -------
+    download:
+        Downloads Resource from location specified in self.location of the instance
+    install (abstract):
+        Subclass implemented function for how to install/configure resource once downloaded.
+    Examples
+    --------
+    Subclassing a static resource class to download static assets (images, videos etc.)
+    ```
+    class StaticResource(Resource):
+        def __init__(self, label, extension, location, arguments = False, downloaded = False):
+            super().__init__(label, extension, location, arguments, downloaded)
+        def install(self):
+            logging.info("No installation necessary for StaticResources")
+            pass
+    ```
+    """
+    def __init__(self, label, extension, location, arguments = False, downloaded = False):
+        
+        self.label = label
+        self.extension = extension
+        self.location = location
+        self.arguments = arguments
+        self.downloaded = downloaded
 
+    def download(self, file_path = False):
+        """Downloads Resource from location specified in self.location of the instance.
+        Attributes
+        ----------
+        file_path : (str|bool)
+            The path to where the resource should download to. 
+            Leave as false for download folder + name + extension.
+            NOTE: Custom paths MUST include extension.
+        
+        Examples
+        --------
+        ```
+        python = EXEResource('python-installer', 'https://www.python.org/ftp/python/3.8.1/python-3.8.1.exe')
+        python.download() # Downloads python installer exe to OS downloads folder
+        ```
+        """
+        logging.info(f"Downloading {self.label}")
+
+        if not file_path:
+            file_path = f"{DOWNLOAD_FOLDER}{os.sep}{self.label}{self.extension}"
+
+        if os.path.exists(file_path): # If file already exists
+            self.downloaded = True
+            self.location = file_path
+            return
+
+        logging.info("Starting binary download")
+        file_content = requests.get(self.location)
+        open(file_path, 'wb').write(file_content.content) # Save file
+        # TODO: Error catching
+        self.downloaded = True
+        self.location = file_path
+
+    @abstractmethod
+    def install(self) -> None:
+        """installation steps after all necessary downloads are completed"""
+        raise NotImplementedError
+```
+
+As we can see it is an abstract class with a few attributes, and one abstract method that **must** be implemented in any sub-classes to work.
 
 The convention for sub-classes is to use the capitalized extension + Resource for the name (i.e. for ".exe" use EXEResource etc.), also classes are documented using a modified [numpy style docstring](https://numpydoc.readthedocs.io/en/latest/format.html#class-docstring). There are a few things that you should do minimally to create the subclass:
 1. Create a \_\_init\_\_() method. You can add any valuable extra attributes here such as whether the file should be removed after installation with a remove flag etc.
