@@ -1,8 +1,18 @@
 ### Installation
 
+#### From PyPi
+
+You can install the project from PyPi using ```pip install pystall``` or ```pip3 install pystall```
+
+
+
+#### From Source
+
 clone this source repo using either the github button or ```git clone https://github.com/Descent098/pystall```.
 
 Then in the root directory (the one with setup.py) run ```pip install .``` or ```sudo pip3 install .```. This will install the package and it's dependencies.
+
+
 
 #### Custom defined resources
 
