@@ -30,3 +30,6 @@ For more detailed roadmap check out the project planning board on github: https:
 
 ## Binary installers
 Note that there are plans to be able to create binary installers that don't require python 3 by implementing a compile system using [pyinstaller](https://pypi.org/project/PyInstaller/) but this functionality is not natively available (though hack-able into a script). A demo of this can be found in the [quick start](https://github.com/Descent098/pystall/wiki/Quick-start)
+
+
+If you are interested I livestreamed the development of pystall and there is also a playlist of the development: https://www.youtube.com/watch?v=l3hBPfEtbko&list=PLY1W45yrIxjTF-5EqKSfZ1jKeb1YZo5ve
