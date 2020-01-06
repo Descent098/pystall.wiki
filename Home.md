@@ -8,23 +8,25 @@ Pystall is a utility to help download & install resources to help you setup your
 3. Simple to use, with minimal boilerplate.
 4. Automation of tedious configuration and downloading.
 
-### Assumptions & Dependencies
+## Roadmap
+1. ~Class that's inherited to setup dependencies~
+2. Main python module that can be installed with pip through pypi
+    1. ~Can be used in a python script.~
+    2. Can be used as a CLI. 
+    3. ~Use pyinstaller to run as a direct binary.~
+3. A way of supporting many filetypes (images, video files, installers etc.)
+    1. ~Grab the files~
+    2. ~Put them in a particular path if necessary~
+    3. Run installers if necessary (make sure there is a flag not to run the binary, and that arguments can be passed)
+4. MacOS Support (needs to be validated)
+5. A CLI interface
+    1. Pass files with a JSON schema for installing dependencies.
+6. Configuration of installations
+    1. Handling PATH variables
+    2. Handle running installers as admin.
+7. Asynchronously download files. (technically already possible with popen but a better solution can be found)
 
-**Assumptions**
-
-- Python 3+ is installed
-- Pip for python 3 is installed
-
-**Dependencies (Standard lib & Third-Party)**
-
-- requests
-- subprocess
-- os
-- sys
-- docopt
-- tqdm
-- colored
-
+For more detailed roadmap check out the project planning board on github: https://github.com/Descent098/pystall/projects/1
 
 ## Binary installers
-Note that there are plans to be able to create binary installers that don't require python 3 by implementing a compile system using [pyinstaller](https://pypi.org/project/PyInstaller/) but this functionality is not natively available (though hack-able into a script).
+Note that there are plans to be able to create binary installers that don't require python 3 by implementing a compile system using [pyinstaller](https://pypi.org/project/PyInstaller/) but this functionality is not natively available (though hack-able into a script). A demo of this can be found in the [quick start](https://github.com/Descent098/pystall/wiki/Quick-start)
